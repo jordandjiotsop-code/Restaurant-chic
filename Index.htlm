@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Restaurant Bacchus — Yaoundé | Commandes & Réservations WhatsApp</title>
+  <meta name="description" content="Restaurant Bacchus à Yaoundé. Commandes et réservations via WhatsApp." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#0b0a0f" />
+
+  <!-- A MODIFIER après connexion du domaine (pour l’instant tu peux laisser) -->
+  <link rel="canonical" href="https://www.ton-domaine.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Restaurant Bacchus — Yaoundé" />
+  <meta property="og:description" content="Commandes et réservations via WhatsApp." />
+  <meta property="og:type" content="website" />
+  <!-- A MODIFIER après connexion du domaine -->
+  <meta property="og:url" content="https://www.ton-domaine.com/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0a0f;
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --line: rgba(255,255,255,0.14);
+      --accent: #b0143b;
+      --accent2: #f2b66d;
+      --shadow: 0 18px 50px rgba(0,0,0,0.45);
+      --radius: 18px;
+      --radius2: 14px;
+      --container: 1100px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; scroll-behavior:smooth; }
+    body{
+      margin:0;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(176,20,59,0.25), transparent 60%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(242,182,109,0.18), transparent 65%),
+                  var(--bg);
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    a{ color: inherit; text-decoration: none; }
+    .container{ width: min(var(--container), calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,10,15,0.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__inner{
+      display:flex; align-items:center; justify-content: space-between;
+      gap: 16px; padding: 14px 0;
+    }
+
+    .brand{ display:flex; align-items:center; gap: 12px; min-width: 220px; }
+    .brand__mark{
+      display:grid; place-items:center;
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(176,20,59,0.95), rgba(242,182,109,0.75));
+      box-shadow: var(--shadow);
+      font-weight: 800; letter-spacing: 0.5px;
+    }
+    .brand__text strong{
+      font-family: "Playfair Display", serif;
+      font-size: 18px; display:block;
+    }
+    .brand__text small{ color: var(--muted); font-size: 12px; display:block; margin-top: 2px; }
+
+    .nav{ display:flex; gap: 14px; align-items:center; }
+    .nav a{ color: var(--muted); padding: 8px 10px; border-radius: 10px; }
+    .nav a:hover{ color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .topbar__cta{ display:flex; align-items:center; gap: 10px; }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap: 10px;
+      padding: 11px 14px; border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700; letter-spacing: 0.2px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, filter .15s ease;
+      cursor: pointer; user-select: none;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn--primary{
+      background: linear-gradient(135deg, rgba(176,20,59,1), rgba(242,182,109,0.95));
+      color: #0b0a0f;
+    }
+    .btn--ghost{
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.10);
+      color: var(--text);
+    }
+    .btn--ghost:hover{ background: rgba(255,255,255,0.10); }
+
+    .burger{
+      display:none;
+      width: 44px; height: 44px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      cursor:pointer;
+    }
+    .burger span{
+      display:block; width: 20px; height: 2px;
+      background: rgba(255,255,255,0.85);
+      margin: 5px auto; border-radius: 2px;
+    }
+
+    .mobile-nav{ border-top: 1px solid var(--line); padding: 12px 0 16px; }
+    .mobile-nav[hidden]{ display:none; }
+    .mobile-nav a{
+      display:block; padding: 10px 8px;
+      color: var(--muted); border-radius: 12px;
+    }
+    .mobile-nav a:hover{ background: rgba(255,255,255,0.06); color: var(--text); }
+    .mobile-nav .btn{ width: 100%; margin-top: 10px; }
+
+    .hero{ padding: 56px 0 24px; }
+    .hero__grid{ display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+    .badge{
+      display:inline-flex; gap: 10px; align-items:center;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted); font-weight: 600;
+    }
+
+    h1{
+      font-family: "Playfair Display", serif;
+      margin: 14px 0 10px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.08;
+    }
+    .accent{ color: var(--accent2); }
+    .lead{ color: var(--muted); font-size: 16px; max-width: 54ch; }
+
+    .hero__actions{ display:flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .hero__meta{ display:flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .meta-card{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius2);
+      padding: 12px 14px; min-width: 220px;
+    }
+    .meta-card__title{ color: var(--muted); font-size: 12px; }
+    .meta-card__value{ font-weight: 700; margin-top: 4px; }
+
+    .hero__visual{ position: relative; min-height: 360px; }
+    .glass{
+      position: relative; z-index: 2;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .glass__top{ display:flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .tag{
+      font-weight: 800; letter-spacing: 0.5px;
+      padding: 8px 10px; border-radius: 12px;
+      background: rgba(176,20,59,0.22);
+      border: 1px solid rgba(176,20,59,0.35);
+    }
+    .chips{ display:flex; gap: 8px; flex-wrap: wrap; justify-content:flex-end; }
+    .chips span{
+      font-size: 12px; color: var(--muted);
+      padding: 6px 9px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+    }
+    .mock{ margin-top: 16px; }
+    .mock__line{ height: 10px; border-radius: 999px; background: rgba(255,255,255,0.14); margin: 10px 0; }
+    .mock__line.short{ width: 62%; }
+    .mock__card{
+      height: 82px; border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      margin-top: 12px;
+    }
+    .blob{
+      position:absolute; width: 260px; height: 260px;
+      filter: blur(20px); opacity: 0.75; border-radius: 999px;
+      pointer-events:none;
+    }
+    .blob--1{
+      right: -30px; top: -20px;
+      background: radial-gradient(circle at 30% 30%, rgba(242,182,109,0.65), transparent 62%);
+    }
+    .blob--2{
+      left: -30px; bottom: -30px;
+      background: radial-gradient(circle at 30% 30%, rgba(176,20,59,0.75), transparent 62%);
+    }
+
+    .section{ padding: 44px 0; }
+    .section--alt{
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .section__head{
+      display:flex; align-items:flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px;
+    }
+    .section__head h2{
+      font-family: "Playfair Display", serif;
+      font-size: 30px; margin:0;
+    }
+    .section__head p{ margin:0; color: var(--muted); max-width: 70ch; }
+
+    .grid{ display:grid; gap: 14px; }
+    .grid--2{ grid-template-columns: 1fr 1fr; }
+    .grid--3{ grid-template-columns: repeat(3, 1fr); }
+
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 14px 44px rgba(0,0,0,0.25);
+      padding: 16px;
+    }
+    .card h3{ margin: 0 0 10px; font-size: 18px; }
+    .muted{ color: var(--muted); }
+
+    .list{ list-style:none; padding:0; margin:0; }
+    .list li{
+      display:flex; justify-content: space-between; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.12);
+    }
+    .list li:last-child{ border-bottom:none; }
+    .list strong{ color: var(--accent2); }
+
+    .feature{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      padding: 16px;
+    }
+    .feature__icon{
+      width: 44px; height: 44px; border-radius: 14px;
+      display:grid; place-items:center;
+      background: rgba(242,182,109,0.12);
+      border: 1px solid rgba(242,182,109,0.18);
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--accent2);
+    }
+
+    .form .form__row{ display:flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    label{ color: var(--muted); font-weight: 600; font-size: 13px; }
+    input, select, textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(11,10,15,0.55);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(242,182,109,0.5);
+      box-shadow: 0 0 0 4px rgba(242,182,109,0.12);
+    }
+    .form__hint{ margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+
+    .bullets{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+    .separator{ height: 1px; background: rgba(255,255,255,0.12); margin: 14px 0; }
+
+    .map{
+      margin-top: 10px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      overflow: hidden;
+      min-height: 180px;
+    }
+    .map__placeholder{
+      height: 180px;
+      display:grid; place-items:center;
+      gap: 8px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px;
+    }
+
+    .social{ display:flex; flex-direction: column; gap: 10px; }
+    .social a{
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+    }
+    .social a:hover{ color: var(--text); background: rgba(255,255,255,0.08); }
+
+    .footer{
+      border-top: 1px solid rgba(255,255,255,0.10);
+      padding: 22px 0;
+      color: var(--muted);
+    }
+    .footer__inner{ display:flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .wa-float{
+      position: fixed;
+      right: 18px; bottom: 18px;
+      z-index: 80;
+      display:flex; align-items:center; gap: 10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(37,211,102,0.95);
+      color: #06140c;
+      font-weight: 800;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .wa-float:hover{ filter: brightness(1.03); }
+    .wa-float__icon{
+      width: 34px; height: 34px; border-radius: 999px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.20);
+      font-size: 12px; letter-spacing: 0.4px;
+    }
+
+    @media (max-width: 940px){
+      .hero__grid{ grid-template-columns: 1fr; }
+      .hero__visual{ min-height: 280px; }
+      .grid--3{ grid-template-columns: 1fr; }
+      .grid--2{ grid-template-columns: 1fr; }
+      .nav, .topbar__cta{ display:none; }
+      .burger{ display:block; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Restaurant Bacchus",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Yaoundé",
+      "addressCountry": "CM"
+    },
+    "telephone": "+237692491466",
+    "url": "https://www.ton-domaine.com/"
+  }
+  </script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#accueil" aria-label="Aller à l'accueil">
+        <span class="brand__mark">B</span>
+        <span class="brand__text">
+          <strong>Bacchus</strong>
+          <small>Restaurant • Yaoundé</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#menu">Menu</a>
+        <a href="#specialites">Spécialités</a>
+        <a href="#reservations">Réservations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="topbar__cta">
+        <a class="btn btn--ghost" href="#commandes">Commander</a>
+        <a class="btn btn--primary" id="btnWhatsAppTop" href="#" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="container mobile-nav" id="mobileNav" hidden>
+      <a href="#menu">Menu</a>
+      <a href="#specialites">Spécialités</a>
+      <a href="#reservations">Réservations</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn--ghost" href="#commandes">Commander</a>
+      <a class="btn btn--primary" id="btnWhatsAppMobile" href="#" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="badge">Cuisine • Grillades • Plats du jour</p>
+          <h1>Restaurant <span class="accent">Bacchus</span> à Yaoundé</h1>
+          <p class="lead">
+            Un cadre soigné, une cuisine généreuse, et des commandes/réservations
+            simples via WhatsApp.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#commandes">Passer une commande</a>
+            <a class="btn btn--ghost" href="#reservations">Réserver une table</a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta-card">
+              <div class="meta-card__title">Horaires</div>
+              <div class="meta-card__value">Lun–Dim • 10:00 – 23:00</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-card__title">Contact</div>
+              <div class="meta-card__value">WhatsApp commandes & réservations</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="glass">
+            <div class="glass__top">
+              <div class="tag">Bacchus</div>
+              <div class="chips">
+                <span>Élégant</span><span>Rapide</span><span>WhatsApp</span>
+              </div>
+            </div>
+
+            <div class="mock">
+              <div class="mock__line"></div>
+              <div class="mock__line short"></div>
+              <div class="mock__card"></div>
+              <div class="mock__card"></div>
+            </div>
+          </div>
+          <div class="blob blob--1"></div>
+          <div class="blob blob--2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Menu</h2>
+          <p>Remplace ces éléments par ton menu réel (plats, prix, photos si tu veux).</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <h3>Entrées</h3>
+            <ul class="list">
+              <li><span>Salade maison</span><strong>2 500</strong></li>
+              <li><span>Avocat crevettes</span><strong>4 000</strong></li>
+              <li><span>Soupe du jour</span><strong>2 000</strong></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Plats</h3>
+            <ul class="list">
+              <li><span>Poulet braisé + accompagnement</span><strong>5 000</strong></li>
+              <li><span>Poisson grillé</span><strong>6 500</strong></li>
+              <li><span>Brochettes mixtes</span><strong>7 000</strong></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Boissons</h3>
+            <ul class="list">
+              <li><span>Jus naturel</span><strong>1 500</strong></li>
+              <li><span>Sodas</span><strong>1 000</strong></li>
+              <li><span>Eau minérale</span><strong>700</strong></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="specialites" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2>Spécialités</h2>
+          <p>Tu peux remplacer ces blocs par tes plats signatures et/ou une galerie.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="feature">
+            <div class="feature__icon">A</div>
+            <h3>Ambiance</h3>
+            <p>Idéal pour dîners, afterwork et événements.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">G</div>
+            <h3>Grillades</h3>
+            <p>Cuissons au goût, accompagnements au choix.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">R</div>
+            <h3>Rapide</h3>
+            <p>Commande WhatsApp, confirmation simple et directe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commandes" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Passer une commande</h2>
+          <p>Le message part directement sur WhatsApp avec les détails.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <form class="card form" id="orderForm">
+            <div class="form__row">
+              <label for="o_name">Nom</label>
+              <input id="o_name" type="text" name="name" placeholder="Ex: Sandra" required />
+            </div>
+
+            <div class="form__row">
+              <label for="o_phone">Téléphone</label>
+              <input id="o_phone" type="tel" name="phone" placeholder="Ex: 6XX XX XX XX" required />
+            </div>
+
+            <div class="form__row">
+              <label for="o_mode">Mode</label>
+              <select id="o_mode" name="mode" required>
+                <option value="Livraison">Livraison</option>
+                <option value="À emporter">À emporter</option>
+                <option value="Sur place">Sur place</option>
+              </select>
+            </div>
+
+            <div class="form__row">
+              <label for="o_address">Adresse (si livraison)</label>
+              <input id="o_address" type="text" name="address" placeholder="Quartier, rue, repère..." />
+            </div>
+
+            <div class="form__row">
+              <label for="o_items">Commande</label>
+              <textarea id="o_items" name="items" rows="5" placeholder="Ex: 1 Poulet braisé, 1 Jus naturel..." required></textarea>
+            </div>
+
+            <div class="form__row">
+              <label for="o_notes">Notes</label>
+              <input id="o_notes" type="text" name="notes" placeholder="Ex: sans piment / livraison à 20h..." />
+            </div>
+
+            <button class="btn btn--primary" type="submit">
+              Envoyer la commande sur WhatsApp
+            </button>
+
+            <p class="form__hint">WhatsApp s’ouvre avec un message pré-rempli.</p>
+          </form>
+
+          <aside class="card">
+            <h3>Contact direct</h3>
+            <p class="muted" style="margin-top:6px;">Tu peux aussi utiliser le bouton WhatsApp flottant.</p>
+
+            <div class="separator"></div>
+
+            <h3>Conseils</h3>
+            <ul class="bullets">
+              <li>Indique les quantités (ex: 2x, 3x).</li>
+              <li>Précise quartier + repère si livraison.</li>
+              <li>Ajoute une heure souhaitée si nécessaire.</li>
+            </ul>
+
+            <div class="separator"></div>
+
+            <a class="btn btn--ghost" id="btnWhatsAppOrder" href="#" rel="noopener noreferrer" target="_blank">
+              Écrire sur WhatsApp
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservations" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2>Réserver une table</h2>
+          <p>Réservation instantanée via WhatsApp.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <form class="card form" id="reservationForm">
+            <div class="form__row">
+              <label for="r_name">Nom</label>
+              <input id="r_name" type="text" name="name" placeholder="Ex: Alain" required />
+            </div>
+
+            <div class="form__row">
+              <label for="r_phone">Téléphone</label>
+              <input id="r_phone" type="tel" name="phone" placeholder="Ex: 6XX XX XX XX" required />
+            </div>
+
+            <div class="form__row">
+              <label for="r_date">Date</label>
+              <input id="r_date" type="date" name="date" required />
+            </div>
+
+            <div class="form__row">
+              <label for="r_time">Heure</label>
+              <input id="r_time" type="time" name="time" required />
+            </div>
+
+            <div class="form__row">
+              <label for="r_people">Nombre de personnes</label>
+              <input id="r_people" type="number" name="people" min="1" max="50" value="2" required />
+            </div>
+
+            <div class="form__row">
+              <label for="r_notes">Occasion / notes</label>
+              <input id="r_notes" type="text" name="notes" placeholder="Ex: anniversaire, table calme..." />
+            </div>
+
+            <button class="btn btn--primary" type="submit">
+              Envoyer la réservation sur WhatsApp
+            </button>
+
+            <p class="form__hint">Une confirmation sera faite par message.</p>
+          </form>
+
+          <div class="card">
+            <h3>Localisation</h3>
+            <p class="muted">Adresse + itinéraire Google Maps.</p>
+
+            <div class="map">
+              <div class="map__placeholder">
+                <strong>Carte</strong>
+                <span>Clique sur “Ouvrir Google Maps”.</span>
+              </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <a class="btn btn--ghost" href="#" id="mapsLink" rel="noopener noreferrer" target="_blank">
+              Ouvrir Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Contact</h2>
+          <p>WhatsApp et itinéraire.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="card">
+            <h3>Téléphone / WhatsApp</h3>
+            <p class="muted" id="phoneText">+237 692 491 466</p>
+            <a class="btn btn--primary" id="btnWhatsAppContact" href="#" rel="noopener noreferrer" target="_blank">
+              Contacter sur WhatsApp
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>Adresse</h3>
+            <p class="muted">Yaoundé, Cameroun — (Quartier + repère)</p>
+            <a class="btn btn--ghost" href="#" id="mapsLink2" rel="noopener noreferrer" target="_blank">
+              Itinéraire Google Maps
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>Réseaux</h3>
+            <p class="muted">Ajoute tes liens</p>
+            <div class="social">
+              <a href="#" rel="noopener noreferrer" target="_blank">Instagram</a>
+              <a href="#" rel="noopener noreferrer" target="_blank">Facebook</a>
+              <a href="#accueil">Retour en haut</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="wa-float" id="waFloat" href="#" aria-label="Ouvrir WhatsApp" rel="noopener noreferrer" target="_blank">
+    <span class="wa-float__icon" aria-hidden="true">WA</span>
+    <span>WhatsApp</span>
+  </a>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Restaurant Bacchus — Yaoundé</p>
+      <p class="muted">Site vitrine + commandes & réservations WhatsApp</p>
+    </div>
+  </footer>
+
+  <script>
+    // CONFIG (tes infos)
+    const WHATSAPP_NUMBER = "237692491466";
+    const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/hWs5kd7YxUhiaZZP8?g_st=aw";
+    const DEFAULT_MESSAGE =
+      "Bonjour Bacchus. Je vous contacte depuis votre site web. Je souhaite des informations, commander ou réserver.";
+
+    function waLink(text) {
+      const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+      return `${base}?text=${encodeURIComponent(text)}`;
+    }
+    function setHref(id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.href = waLink(text);
+    }
+    function normalizeSpaces(str) {
+      return (str || "").toString().trim().replace(/\s+/g, " ");
+    }
+    function formatCameroonDisplay(e164NoPlus) {
+      const s = (e164NoPlus || "").toString();
+      if (s.length === 12 && s.startsWith("237")) {
+        const local = s.slice(3);
+        return `+237 ${local.slice(0,3)} ${local.slice(3,6)} ${local.slice(6,9)}`;
+      }
+      return `+${s}`;
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Maps
+    const mapsLink = document.getElementById("mapsLink");
+    const mapsLink2 = document.getElementById("mapsLink2");
+    if (mapsLink) mapsLink.href = GOOGLE_MAPS_URL;
+    if (mapsLink2) mapsLink2.href = GOOGLE_MAPS_URL;
+
+    // Phone display
+    const phoneText = document.getElementById("phoneText");
+    if (phoneText) phoneText.textContent = formatCameroonDisplay(WHATSAPP_NUMBER);
+
+    // WhatsApp buttons
+    setHref("waFloat", DEFAULT_MESSAGE);
+    setHref("btnWhatsAppTop", DEFAULT_MESSAGE);
+    setHref("btnWhatsAppMobile", DEFAULT_MESSAGE);
+    setHref("btnWhatsAppContact", DEFAULT_MESSAGE);
+    setHref("btnWhatsAppOrder", "Bonjour Bacchus. Je souhaite passer une commande.");
+
+    // Mobile menu
+    const burger = document.getElementById("burger");
+    const mobileNav = document.getElementById("mobileNav");
+    if (burger && mobileNav) {
+      burger.addEventListener("click", () => {
+        const expanded = burger.getAttribute("aria-expanded") === "true";
+        burger.setAttribute("aria-expanded", String(!expanded));
+        mobileNav.hidden = expanded;
+      });
+      mobileNav.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => {
+          burger.setAttribute("aria-expanded", "false");
+          mobileNav.hidden = true;
+        });
+      });
+    }
+
+    // Order form -> WhatsApp
+    const orderForm = document.getElementById("orderForm");
+    if (orderForm) {
+      orderForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(orderForm);
+        const name = normalizeSpaces(fd.get("name"));
+        const phone = normalizeSpaces(fd.get("phone"));
+        const mode = normalizeSpaces(fd.get("mode"));
+        const address = normalizeSpaces(fd.get("address"));
+        const items = (fd.get("items") || "").toString().trim();
+        const notes = normalizeSpaces(fd.get("notes"));
+
+        const lines = [];
+        lines.push("Bonjour Bacchus,");
+        lines.push("Je souhaite passer une COMMANDE :");
+        lines.push("");
+        lines.push(`Nom: ${name}`);
+        lines.push(`Téléphone: ${phone}`);
+        lines.push(`Mode: ${mode}`);
+        if (mode.toLowerCase().includes("livraison") && address) lines.push(`Adresse: ${address}`);
+        if (!mode.toLowerCase().includes("livraison") && address) lines.push(`Infos: ${address}`);
+        lines.push("");
+        lines.push("Commande:");
+        lines.push(items);
+        if (notes) { lines.push(""); lines.push(`Notes: ${notes}`); }
+        lines.push("");
+        lines.push("Merci de confirmer la disponibilité, le total et le délai.");
+
+        window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
+      });
+    }
+
+    // Reservation form -> WhatsApp
+    const reservationForm = document.getElementById("reservationForm");
+    if (reservationForm) {
+      reservationForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(reservationForm);
+        const name = normalizeSpaces(fd.get("name"));
+        const phone = normalizeSpaces(fd.get("phone"));
+        const date = normalizeSpaces(fd.get("date"));
+        const time = normalizeSpaces(fd.get("time"));
+        const people = normalizeSpaces(fd.get("people"));
+        const notes = normalizeSpaces(fd.get("notes"));
+
+        const lines = [];
+        lines.push("Bonjour Bacchus,");
+        lines.push("Je souhaite RÉSERVER une table :");
+        lines.push("");
+        lines.push(`Nom: ${name}`);
+        lines.push(`Téléphone: ${phone}`);
+        lines.push(`Date: ${date}`);
+        lines.push(`Heure: ${time}`);
+        lines.push(`Personnes: ${people}`);
+        if (notes) lines.push(`Notes: ${notes}`);
+        lines.push("");
+        lines.push("Merci de confirmer la réservation.");
+
+        window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
+      });
+    }
+  </script>
+</body>
+</html>
